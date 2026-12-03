@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: RadialSolidsSettings
   m_EditorClassIdentifier: 
   Operators:
-  - Active: 1
-    OpType: 17
-    Parameter1: 0.5
+  - Active: 0
+    OpType: 19
+    Parameter1: 0.45
     Parameter2: 0
     Iterations: 1
     Parameter1Randomize: 0
@@ -23,7 +23,7 @@ MonoBehaviour:
     FilterType: 0
     FilterParam: 0
     FilterFlip: 0
-  - Active: 1
+  - Active: 0
     OpType: 109
     Parameter1: 1
     Parameter2: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
     FilterType: 0
     FilterParam: 8
     FilterFlip: 0
-  - Active: 1
+  - Active: 0
     OpType: 110
     Parameter1: -1
     Parameter2: 0
@@ -53,7 +53,7 @@ MonoBehaviour:
     FilterType: 0
     FilterParam: 0
     FilterFlip: 0
-  - Active: 1
+  - Active: 0
     OpType: 40
     Parameter1: 1
     Parameter2: 0
@@ -63,7 +63,7 @@ MonoBehaviour:
     FilterType: 0
     FilterParam: 0
     FilterFlip: 0
-  - Active: 1
+  - Active: 0
     OpType: 36
     Parameter1: -0.05
     Parameter2: 0
@@ -73,7 +73,7 @@ MonoBehaviour:
     FilterType: 0
     FilterParam: 0
     FilterFlip: 0
-  - Active: 1
+  - Active: 0
     OpType: 15
     Parameter1: 0.1
     Parameter2: 0
@@ -87,8 +87,10 @@ MonoBehaviour:
   CanonicalizeIterations: 0
   PlanarizeIterations: 0
   FaceInset: 0
-  type: 15
-  Sides: 4
-  SetHeight: 0
-  Height: 2.25
-  CapHeight: 2.56
+  AutoSmoothAngle: 13.7
+  ColorMethod: 2
+  type: 13
+  Sides: 16
+  SetHeight: 1
+  Height: 1.35
+  CapHeight: 0.5
