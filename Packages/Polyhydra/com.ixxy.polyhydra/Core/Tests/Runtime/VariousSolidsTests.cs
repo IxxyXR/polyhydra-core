@@ -183,14 +183,33 @@ namespace Polyhydra.Core.Tests
             Assert.That(poly.vef, Is.EqualTo((64, 144, 72)));
         }
 
-        [Test]
-        public void FilletEdgesProducesConnectedClosedTopologyOnTrivalentMesh()
+        [TestCase(Polyhydra.Wythoff.UniformTypes.Tetrahedron)]
+        [TestCase(Polyhydra.Wythoff.UniformTypes.Cube)]
+        [TestCase(Polyhydra.Wythoff.UniformTypes.Octahedron)]
+        [TestCase(Polyhydra.Wythoff.UniformTypes.Dodecahedron)]
+        [TestCase(Polyhydra.Wythoff.UniformTypes.Icosahedron)]
+        public void PlatonicFilletsMeetOnTangentSpheres(Polyhydra.Wythoff.UniformTypes solid)
         {
-            var source = CreateCube();
-            var filleted = source.FilletEdges(new OpParams(.15f, 3f));
-
-            AssertClosed(filleted);
-            Assert.That(filleted.Faces.Count, Is.GreaterThan(source.Faces.Count));
+            var source = new Polyhydra.Wythoff.WythoffPoly(solid).Build();
+            const float width = .2f;
+            var scale = .15f / source.Vertices.Max(v => v.Position.magnitude);
+            foreach (var vertex in source.Vertices) vertex.Position *= scale;
+            var face = source.Faces[0];
+            float radius = width * Vector3.Dot(face.Normal, face.Centroid);
+            var centers = source.Vertices.Select(v => (1f - width) * v.Position).ToList();
+            int previousFaces = source.Faces.Count;
+            foreach (int segments in new[] { 1, 4, 16 })
+            {
+                var result = source.FilletEdges(new OpParams(width, segments));
+                AssertClosed(result);
+                Assert.That(result.Faces.Count, Is.GreaterThan(previousFaces));
+                previousFaces = result.Faces.Count;
+                Assert.That(result.Vertices.All(v => Mathf.Abs(
+                    centers.Min(center => Vector3.Distance(center, v.Position)) - radius) < 1e-5f), Is.True,
+                    "Edge strips and corner caps must use the same tangent radius.");
+                Assert.That(result.Faces.All(f => Vector3.Dot(f.Normal, f.Centroid) > 0f), Is.True,
+                    "Even the small corner faces need outward normals for smooth shading.");
+            }
         }
 
         [Test]

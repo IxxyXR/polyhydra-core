@@ -163,17 +163,21 @@ namespace Polyhydra.Core
         {
             get
             {
-                Vector3 normal = new Vector3(0, 0, 0);
-                var centroid = Centroid;
-                Halfedge edge = Halfedge;
+                var normal = Vector3.zero;
+                var edge = Halfedge;
+                var previous = edge.Vector;
                 do
                 {
-                    Vector3 crossTmp = Vector3.Cross(edge.Vector - centroid, edge.Next.Vector - centroid);
-                    normal += crossTmp;
-                    edge = edge.Next; // move on to next halfedge
+                    edge = edge.Next;
+                    var current = edge.Vector;
+                    normal += Vector3.Cross(previous, current);
+                    previous = current;
                 } while (edge != Halfedge);
 
-                return new Vector3(normal.x, normal.y, normal.z).normalized;
+                // Area scales quadratically. A small face can have a valid normal well
+                // below the fixed length cutoff used by Vector3.normalized.
+                float area = normal.magnitude;
+                return area > 0f ? normal / area : Vector3.zero;
             }
         }
 
